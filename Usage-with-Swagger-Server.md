@@ -29,16 +29,16 @@ Running this command will create the folders config, migrations and models, like
 As an example application we will create a very basic and simple todo tool, which allows the creation of users and the management of their tasks.
 
 In order to create a maintainable application, we will put all the database logic into the models folder. When the application gets fired up, caminte will async the models with the database and afterwards start the server. This way we don't clutter the application while making use of caminte's features.
-Add the following strings in `app.js`.
+Add the following strings in `index.js`.
 ```js
 var models = require('./models');
 models.init(app);
 ```
 All models of our application are located as separate files in the models folder. If you want to add a new model, just add it to this folder and everything will work automagically. Also you can use the caminte CLI's `caminte --model name [fields]`, [more details](https://github.com/biggora/caminte-cli#create-model)
-## Create model and routes
+## Create model
 
 ```
-$ node_modules/.bin/caminte --crud User active:bool name email password note:text created:date
+$ caminte -m User active:bool name email password note:text created:date
 ```
 Will be create two files:
 ```
@@ -48,6 +48,13 @@ Will be create two files:
 ```
 
 Accessing a Model in Service
+
+```js
+var User = caminte.model('User');
+```
+
+Example implementation
+
 ```js
 var caminte = require('caminte');
 
